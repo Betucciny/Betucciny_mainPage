@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="mocha">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Roberto Herrera · betucciny</title>
+    <meta name="description" content="Roberto Herrera (betucciny). Software Engineer. Arch user. Videogame and anime enjoyer." />
+    <meta name="theme-color" content="#1e1e2e" />
+    <meta property="og:title" content="betucciny@arch ~ ❯" />
+    <meta property="og:description" content="Roberto Herrera. Software Engineer. Arch user. Videogame and anime enjoyer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://betucciny.com/" />
+    <link rel="canonical" href="https://betucciny.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/CascadiaCode.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <main>
+      <!-- Plain version for no-JS and screen readers; the terminal is decoration on top. -->
+      <section class="fallback">
+        <h1>Roberto Herrera <span>· betucciny</span></h1>
+        <p>Software Engineer. Arch user. Videogame and anime enjoyer.</p>
+        <p>
+          <a href="https://github.com/Betucciny">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/roberto-a-herrera-1bb656232/">LinkedIn</a>
+        </p>
+      </section>
+
+      <div class="window" aria-hidden="false">
+        <div class="titlebar">
+          <span class="dots">
+            <button class="dot red" aria-label="Close terminal"></button>
+            <button class="dot yellow" aria-label="Minimize terminal"></button>
+            <button class="dot green" aria-label="Maximize terminal"></button>
+          </span>
+          <span class="title">betucciny@arch: ~</span>
+        </div>
+        <div class="term-body" role="log" aria-label="Terminal"></div>
+      </div>
+
+      <nav class="chips" aria-label="Quick commands">
+        <button data-cmd="whoami">whoami</button>
+        <button data-cmd="neofetch">neofetch</button>
+        <button data-cmd="socials">socials</button>
+        <button data-cmd="help">help</button>
+        <button data-cmd="matrix">matrix</button>
+        <button data-cmd="theme latte">☀ latte</button>
+        <button data-cmd="theme mocha">☾ mocha</button>
+      </nav>
+
+      <button class="reopen" hidden>❯_ reopen terminal</button>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
