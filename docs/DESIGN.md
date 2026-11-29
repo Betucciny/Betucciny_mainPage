@@ -97,12 +97,15 @@ The workflow reads three repo variables: `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET` an
 **Other DNS.** `console.`, `flip7wasm.` and `minecraft.` still point at the VPS
 (72.60.26.26) and are not part of this stack.
 
-## Going live (one time)
+## Live state (2026-11-28)
 
-1. Create the stack with `ManageApexRecord=false`. This also creates `www`, which
-   redirects to the apex. The apex itself still points at the VPS.
-2. Set the three repo variables and push. Check the site at the `DistributionDomain` output.
-3. Put the distribution on the Free plan in the CloudFront console.
-4. Delete the manual apex `A` record (72.60.26.26), then update the stack with
-   `ManageApexRecord=true`. Expect a short gap while DNS changes over.
-5. Stop the old `astro-app` container on the VPS. Leave the other services running.
+- Stack `betucciny-site` in `us-east-1`, with `ManageApexRecord=true` (now the template default).
+- Distribution `E110BV4BNNMTYQ` (`d26k9ubnwfaxzk.cloudfront.net`) is on the CloudFront
+  flat-rate **Free** plan. Drift check after joining the plan: in sync. Stack updates
+  are safe as long as the Free plan limits above are respected.
+- GitHub repo variables `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET` and `DISTRIBUTION_ID` are set.
+- The old Astro site is kept on the `legacy-astro` branch.
+
+How it went live, for reference: create the stack with `ManageApexRecord=false`, deploy
+and check on the CloudFront domain, join the Free plan, delete the manual apex `A`
+record (72.60.26.26), update the stack with `ManageApexRecord=true`.

@@ -23,10 +23,10 @@ Parameters:
   ManageApexRecord:
     Type: String
     AllowedValues: ["true", "false"]
-    Default: "false"
+    Default: "true"
     Description: >-
-      Point the apex (betucciny.com) at CloudFront. Leave false until the old
-      manual A record pointing at the VPS has been deleted, then update to true.
+      Point the apex (betucciny.com) at CloudFront. Only set false if a manual
+      apex A record exists that must be removed first (it did at go-live, 2026-11-28).
   CreateGitHubOidcProvider:
     Type: String
     AllowedValues: ["true", "false"]
